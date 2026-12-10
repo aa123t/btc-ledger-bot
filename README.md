@@ -1,25 +1,11 @@
-# BTC Ledger Bot (`make.fun` Bounty Entry)
+# BTC Ledger Bot
 
-Built for **BTC Ledger: Trade 3 Assets, Keep the Most BTC** (`https://make.fun/bounty/u-elha-btc-ledger-trade-14-assets-keep-the-most-2f05f6c4`).
+[![make.fun · u-elha-btc-ledger-trade-14-assets-keep-the-most-2f05f6c4](https://make.fun/badge/u-elha-btc-ledger-trade-14-assets-keep-the-most-2f05f6c4.svg)](https://make.fun/bounty/u-elha-btc-ledger-trade-14-assets-keep-the-most-2f05f6c4?utm_source=github&utm_medium=readme&utm_campaign=u-elha-btc-ledger-trade-14-assets-keep-the-most-2f05f6c4) [![rank](https://make.fun/badge/u-elha-btc-ledger-trade-14-assets-keep-the-most-2f05f6c4/aa123t/btc-ledger-bot/rank.svg)](https://make.fun/bounty/u-elha-btc-ledger-trade-14-assets-keep-the-most-2f05f6c4/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-elha-btc-ledger-trade-14-assets-keep-the-most-2f05f6c4) [![reward](https://make.fun/badge/u-elha-btc-ledger-trade-14-assets-keep-the-most-2f05f6c4/aa123t/btc-ledger-bot/reward.svg)](https://make.fun/bounty/u-elha-btc-ledger-trade-14-assets-keep-the-most-2f05f6c4?utm_source=github&utm_medium=readme&utm_campaign=u-elha-btc-ledger-trade-14-assets-keep-the-most-2f05f6c4)
 
-## Files
-- `bot.py` — Standalone, zero-dependency Python 3 trading bot (lockstep JSONL `stdin` -> `stdout`).
-- `run.sh` — Executable shell entrypoint (`python3 bot.py`).
-- `STRATEGY.md` — Strategy rationale and risk controls (required at repo root).
-- `verify_bot.py` — Local exact-rules `btc-ledger/v1` simulator and dual-run determinism checker.
+Patient relative-strength momentum trading bot built for make.fun's [BTC Ledger: Trade 3 Assets, Keep the Most BTC](https://make.fun/bounty/u-elha-btc-ledger-trade-14-assets-keep-the-most-2f05f6c4) bounty ($50 USDC).
 
-## Local Verification
-Run the included exact-rules simulator and determinism check:
-```bash
-python3 verify_bot.py
-```
+## Run
+`python3 main.py`
 
-Run with the official `make.fun` kit after downloading it from the bounty page:
-```bash
-node cli/makefun.mjs grade-local --kit . --bot <path-to-this-repo> --driver docker
-```
-
-## Submitting on `make.fun`
-1. Push this directory to a **public GitHub repository** (note the commit SHA).
-2. Export/include the AI session transcript as required by `make.fun`.
-3. Sign in on `make.fun` with the Solana wallet that will receive USDC rewards and submit the repo commit + transcript.
+## Strategy
+See [STRATEGY.md](./STRATEGY.md) for the exact integer accounting mirror, momentum & relative-strength entry filters, and drawdown controls.
